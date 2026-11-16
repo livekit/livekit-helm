@@ -71,3 +71,18 @@ Create the name of the service monitor to use
 {{- default "default" .Values.serviceMonitor.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Create the name of the service monitor secret to use
+*/}}
+{{- define "livekit-server.serviceMonitorSecretName" -}}
+{{- default (print (include "livekit-server.fullname" .) "-service-monitor-secret") .Values.serviceMonitor.secretName }}
+{{- end }}
+
+{{/*
+Load prometheus port from old or new config
+*/}}
+{{- define "livekit-server.prometheus_port" -}}
+{{- $prometheus := .Values.livekit.prometheus | default dict }}
+{{- default .Values.livekit.prometheus_port $prometheus.port }}
+{{- end }}
