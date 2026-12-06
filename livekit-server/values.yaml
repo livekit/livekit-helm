@@ -78,6 +78,10 @@ autoscaling:
   targetCPUUtilizationPercentage: 60
   # targetMemoryUtilizationPercentage: 80
 
+podDisruptionBudget:
+  enabled: false
+  maxUnavailable: 1
+
 # if LiveKit should run only on specific nodes
 # this can be used to isolate designated nodes
 nodeSelector:

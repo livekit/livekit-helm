@@ -1,0 +1,21 @@
+# Values used only by chart-testing (ct install) in CI.
+# A throwaway Redis is deployed into the kind cluster by the workflow.
+ingress:
+  api_key: devkey
+  api_secret: devsecret-devsecret-devsecret-0123
+  ws_url: ws://livekit.invalid:7880
+  rtc_config:
+    use_external_ip: false
+    udp_port: 7885
+  redis:
+    address: redis.redis.svc.cluster.local:6379
+  # kind has no load balancer controller, so a LoadBalancer Service never gets
+  # an external IP and `helm install --wait` (Helm 3) times out waiting for it.
+  serviceType: ClusterIP
+
+# On the single kind node, host networking makes the WebRTC UDP port collide
+# with other listeners ("bind: address already in use"). Use pod networking in CI.
+podHostNetwork: false
+
+podDisruptionBudget:
+  enabled: true

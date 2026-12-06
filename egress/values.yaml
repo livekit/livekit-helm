@@ -21,6 +21,10 @@ fullnameOverride: ""
 autoscaling:
   enabled: false
 
+podDisruptionBudget:
+  enabled: false
+  maxUnavailable: 1
+
 nodeSelector: {}
 
 resources: {}

@@ -17,9 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         k8s:
-          - "1.26"
-          - "1.25"
-          - "1.24"
+          - "v1.37.0"
+          - "v1.36.4"
+          - "v1.35.8"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,7 +36,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: 3.9
+          python-version: "3.12"
 
       - name: Set up chart-testing
         uses: helm/chart-testing-action@v2.6.1
@@ -49,14 +49,17 @@ jobs:
             --validate-maintainers=false
 
       - name: Create k8s cluster
+        uses: helm/kind-action@v1
+        with:
+          version: v0.33.0
+          node_image: kindest/node:${{ matrix.k8s }}
+
+      - name: Deploy Redis for egress/ingress install tests
         run: |-
-          sudo snap install microk8s --channel="${{ matrix.k8s }}/stable" --classic
-          sudo microk8s.enable dns hostpath-storage
-          sudo microk8s.kubectl wait --for=condition=ready --timeout=60s node --all
-          sudo microk8s.kubectl wait --for=condition=ready --timeout=120s --namespace=kube-system pod --all
-          mkdir -p ~/.kube
-          sudo microk8s.config > ~/.kube/config
-          chmod 600 ~/.kube/config
+          kubectl create namespace redis
+          kubectl -n redis create deployment redis --image=redis:7-alpine --port=6379
+          kubectl -n redis expose deployment redis --port=6379
+          kubectl -n redis rollout status deployment/redis --timeout=180s
 
       - name: Run chart-testing (install)
         run: |-
