@@ -1,0 +1,9 @@
+# Values used only by chart-testing (ct install) in CI.
+livekit:
+  rtc:
+    use_external_ip: false
+  keys:
+    devkey: devsecret-devsecret-devsecret-0123
+
+podDisruptionBudget:
+  enabled: true

@@ -1,0 +1,11 @@
+# Values used only by chart-testing (ct install) in CI.
+# A throwaway Redis is deployed into the kind cluster by the workflow.
+egress:
+  api_key: devkey
+  api_secret: devsecret-devsecret-devsecret-0123
+  ws_url: ws://livekit.invalid:7880
+  redis:
+    address: redis.redis.svc.cluster.local:6379
+
+podDisruptionBudget:
+  enabled: true
