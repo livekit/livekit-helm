@@ -145,6 +145,9 @@ serviceMonitor:
   create: false
   # Annotations to add to the service monitor
   annotations: {}
+  # Additional labels to add to the service monitor, e.g. the release label
+  # your Prometheus Operator uses as its serviceMonitorSelector
+  labels: {}
   # The name of the service monitor to use.
   # If not set and create is true, a name is generated using the fullname template
   name: ""
